@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>GST calc</title>
+<style>
+body{background:#f2f4ef;font-family:Arial;padding:20px;}
+.all{display:flex;gap:15px;justify-content:center;margin-top:25px;}
+.left{background:white;border:2px solid #28613d;padding:15px;width:290px;}
+.right{background:white;border:2px solid #28613d;padding:15px;width:250px;font-size:14px;}
+h2,h3{color:#28613d;margin-top:0;}
+input,select{
+width:100%;
+padding:6px;
+margin-top:4px;
+margin-bottom:10px;
+border:1px solid #28613d;
+box-sizing:border-box;
+background:white;
+}
+.b1{background:#28613d;color:white;border:1px solid #28613d;padding:7px 12px;cursor:pointer;}
+.b2{background:#f2f4ef;color:#28613d;border:1px solid #28613d;padding:7px 12px;margin-left:5px;cursor:pointer;}
+#ans{margin-top:12px;font-size:14px;}
+</style>
+</head>
+<body>
+
+<div class="all">
+
+<div class="left">
+<h2>GST Calculator</h2>
+
+Amount<br>
+<input type="number" id="x" placeholder="1000">
+
+GST %<br>
+<input type="number" id="y" placeholder="18">
+
+Select<br>
+<select id="s">
+<option value="no">GST Not Added (Without GST)</option>
+<option value="yes">GST Added (Included)</option>
+</select>
+
+<button class="b1" onclick="find()">Calculate</button>
+<button class="b2" onclick="clean()">Clear</button>
+
+<div id="ans"></div>
+</div>
+
+<div class="right">
+<h3>About</h3>
+<p><b>GST Not Added</b><br>
+Price has no tax yet. We add GST on top.<br>
+eg: 1000 + 18% = 1180</p>
+
+<p><b>GST Added</b><br>
+Tax is already in the price. We take it out.<br>
+eg: 1180 with 18% = 1000 base, 180 GST</p>
+</div>
+
+</div>
+
+<script>
+function find(){
+var a = Number(document.getElementById("x").value);
+var p = Number(document.getElementById("y").value);
+var ch = document.getElementById("s").value;
+var box = document.getElementById("ans");
+
+if(!a || a<=0){
+box.innerHTML = "enter amount";
+return;
+}
+if(p<0 || document.getElementById("y").value==""){
+box.innerHTML = "enter gst %";
+return;
+}
+
+var b, g, t;
+if(ch=="no"){
+b = a;
+g = a * p / 100;
+t = b + g;
+}else{
+b = a / (1 + p/100);
+g = a - b;
+t = a;
+}
+
+box.innerHTML = "Base: " + b.toFixed(2) + "<br>GST: " + g.toFixed(2) + "<br>Total: " + t.toFixed(2);
+}
+
+function clean(){
+document.getElementById("x").value = "";
+document.getElementById("y").value = "";
+document.getElementById("ans").innerHTML = "";
+}
+</script>
+
+</body>
+</html>
