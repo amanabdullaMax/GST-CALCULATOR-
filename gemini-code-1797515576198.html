@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>GST calc</title>
+<style>
+body{background-color:#f2f4ef;font-family:sans-serif;padding:20px;}
+.wrap{
+  background:#ffffff;
+  border:2px solid #28613d;
+  width:310px;
+  margin:25px auto;
+  padding:16px;
+}
+h2{color:#28613d;margin:0 0 12px 0;}
+input,select{
+  width:100%;
+  padding:7px;
+  margin-top:4px;
+  margin-bottom:10px;
+  border:1px solid #28613d;
+  box-sizing:border-box;
+  background:#ffffff;
+}
+#b1{
+  background:#28613d;
+  color:#ffffff;
+  border:1px solid #28613d;
+  padding:7px 13px;
+  cursor:pointer;
+}
+#b2{
+  background:#f2f4ef;
+  color:#28613d;
+  border:1px solid #28613d;
+  padding:7px 13px;
+  margin-left:5px;
+  cursor:pointer;
+}
+#out{margin-top:14px;font-size:14px;}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <h2>GST Calculator</h2>
+
+  Amount
+  <input type="number" id="a1" placeholder="1000">
+
+  GST %
+  <input type="number" id="g1" placeholder="18">
+
+  Type
+  <select id="t1">
+    <option value="add">Add GST</option>
+    <option value="rem">Remove GST (Inclusive)</option>
+  </select>
+
+  <button id="b1" onclick="calc()">Calculate</button>
+  <button id="b2" onclick="clr()">Clear</button>
+
+  <div id="out"></div>
+</div>
+
+<script>
+function calc(){
+var x = parseFloat(document.getElementById("a1").value);
+var y = parseFloat(document.getElementById("g1").value);
+var m = document.getElementById("t1").value;
+var o = document.getElementById("out");
+
+if(isNaN(x) || x<=0){
+  o.innerHTML = "Enter amount properly";
+  return;
+}
+if(isNaN(y) || y<0){
+  o.innerHTML = "Enter GST % properly";
+  return;
+}
+
+var base, tax, tot;
+if(m=="add"){
+  base = x;
+  tax = x*y/100;
+  tot = base + tax;
+}
+if(m=="rem"){
+  base = x/(1 + y/100);
+  tax = x - base;
+  tot = x;
+}
+
+o.innerHTML = "Base: " + base.toFixed(2) + "<br>GST: " + tax.toFixed(2) + "<br>Total: " + tot.toFixed(2);
+}
+
+function clr(){
+document.getElementById("a1").value="";
+document.getElementById("g1").value="";
+document.getElementById("out").innerHTML="";
+}
+</script>
+
+</body>
+</html>
