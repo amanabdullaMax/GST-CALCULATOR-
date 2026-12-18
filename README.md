@@ -19,4 +19,5 @@ You enter an amount and a GST rate, choose whether to add GST or remove GST (inc
 - Fixing button spacing and layout alignment
 
  How to run
-Open index.html in a browser.
+Open index.html in a browser.or click the link below 👇 
+{https://amanabdullamax.github.io/GST-CALCULATOR-/}
