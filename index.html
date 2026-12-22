@@ -1,104 +1,101 @@
 <!DOCTYPE html>
 <html>
-<head>
-<meta charset="utf-8">
-<title>EMI Calculator</title>
-<style>
-body {
-  background: #f2f4ef;
-  font-family: sans-serif;
-  margin: 24px 15px;
-}
-.box {
-  width: 330px;
-  background: #ffffff;
-  padding: 16px;
-  border: 1px solid #c6cec7;
-}
-h2 {
-  color: #28613d;
-  margin: 0 0 10px;
-  font-size: 19px;
-}
-label {
-  display: block;
-  margin-top: 10px;
-  font-size: 13px;
-}
-input {
-  width: 312px;
-  padding: 7px;
-  margin-top: 4px;
-  font-size: 14px;
-}
-button {
-  margin-top: 13px;
-  padding: 8px 14px;
-  background: #28613d;
-  color: #fff;
-  border: 0;
-  cursor: pointer;
-}
-#clear {
-  background: #e2e8e3;
-  color: #222;
-  margin-left: 6px;
-}
-#res {
-  margin-top: 14px;
-  padding: 10px;
-  background: #f2f4ef;
-  font-size: 14px;
-  line-height: 1.5;
-}
-</style>
-</head>
+    <head>
+        <title>GST CALCULATOR</title>
+        <style>
+            body{background:#f2f4ef; font-family:Arial;padding:20px;}
+            .all{display:flex;gap:15px;justify-content:center;margin-top:25px}
+            .left{background:white;border:2px solid #28613d;padding:15px;width:290px}
+            .right{background: white ;border :2px solid #28613d ;padding: 15px ;width: 250px;font-size:14px}
+            h2,h3 {color: #28613d;margin-top: 0}
+            input ,select {
+                width:100%;
+                padding: 6px;
+                margin-top: 4px;
+                margin-bottom: 10px;
+                border :1px solid #28613d;
+                box-sizing: border-box;
+                background:white;
+            }
+            .b1{background: #28613d;color :white;border: 1px solid #28613d;padding :7px 12px ;cursor:pointer;}
+            .b2{background: #f2f4ef; color :#28613d;border :1px solid #28613d;padding:7px 12px ; margin-left:5px; cursor:pointer;}
+            #ans{margin-top: 12px;font-size: 14px;}
+        </style>
+    </head>
 <body>
-<div class="box">
-<h2>EMI Calculator</h2>
-<label>Loan Amount</label>
-<input id="loan" type="number" placeholder="e.g. 50000">
-<label>Months</label>
-<input id="months" type="number" placeholder="e.g. 12">
-<label>Interest (% / year)</label>
-<input id="rate" type="number" step="0.1" placeholder="e.g. 10">
-<button onclick="calc()">Calculate</button>
-<button id="clear" onclick="clr()">Clear</button>
-<div id="res"></div>
+
+<div class="all">
+
+    <div class="left">
+        <h2>GST CALCULATOR</h2>
+
+        Amount<br>
+        <input type="number" id="x" placeholder="eg:1000">
+
+        GST % <br>
+        <input type="number" id="y" placeholder="eg:18">
+
+        Select <br>
+        <select id="s">
+            <option value="no">GST not added (without gst)</option>
+            <option value="yes">GST added (included)</option>
+        </select>
+
+        <button class="b1" onclick="find()">calculate</button>
+        <button class="b2" onclick="clean()">clear</button>
+
+        <div id="ans"></div>
+    </div>
+
+    <div class="right">
+        <h3>About </h3>
+        <p><em><b>GST NOT ADDED </b></em><br>
+        price has no tax yet .we add GST on it.<br>
+        eg: 1000+18%= 1180</p>
+
+        <p><b>GST added </b><br>
+        tax is already in the price . we take it out.<br>
+        eg: 1180 with 18% = 1000 base , 180 GST</p>
+    </div>
+
 </div>
+
 <script>
-function calc() {
-var p = Number(loan.value);
-var n = Number(months.value);
-var r = Number(rate.value);
-if (!p || !n || p < 1 || n < 1 || isNaN(r) || r < 0) {
-  res.textContent = "Check loan, months, and rate";
-  return;
+function find (){
+    var a = Number (document.getElementById("x").value);
+    var p = Number (document.getElementById("y").value);
+    var ch = document.getElementById("s").value;
+    var box = document.getElementById("ans");
+
+    if(!a|| a<=0){
+        box.innerHTML = "enter amount";
+        return;
+    }
+    if(p<0 || document.getElementById("y").value==""){
+        box.innerHTML="enter gst %";
+        return;
+    }
+
+    var b, g , t;
+    if (ch=="no"){
+        b = a;
+        g = a *p / 100;
+        t = b + g ;
+    } else{
+        b = a /(1 + p /100);
+        g = a -b ;
+        t = a ;
+    }
+
+    box.innerHTML = "base:"+ b.toFixed(2)+ "<br>GST:" + g.toFixed(2)+"<br>total:" + t.toFixed(2);
 }
-var emi = 0;
-if (r === 0) {
-  emi = p / n;
-} else {
-  var mr = r / 1200;
-  var mult = 1;
-  for (var x = 0; x < n; x++) {
-    mult = mult * (1 + mr);
-  }
-  emi = (p * mr * mult) / (mult - 1);
-}
-var allPay = emi * n;
-var extra = allPay - p;
-res.innerHTML =
-  "EMI: ₹" + Math.round(emi * 100) / 100 + "<br>" +
-  "Interest: ₹" + Math.round(extra * 100) / 100 + "<br>" +
-  "Total: ₹" + Math.round(allPay * 100) / 100;
-}
-function clr() {
-loan.value = "";
-months.value = "";
-rate.value = "";
-res.textContent = "";
+
+function clean() {
+    document.getElementById ("x").value="";
+    document.getElementById ("y").value="";
+    document.getElementById ("ans").innerHTML="";
 }
 </script>
+
 </body>
 </html>
